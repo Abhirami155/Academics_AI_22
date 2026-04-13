@@ -1,0 +1,114 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-dark-900 text-white font-sans;
+    background: radial-gradient(ellipse at top left, #0f1e42 0%, #0a0f1e 50%, #060b18 100%);
+    min-height: 100vh;
+  }
+}
+
+@layer components {
+  .glass-card {
+    @apply rounded-2xl border border-white/10 backdrop-blur-sm;
+    background: rgba(15, 22, 41, 0.7);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255,255,255,0.05);
+  }
+
+  .glass-card-hover {
+    @apply glass-card transition-all duration-300;
+  }
+  .glass-card-hover:hover {
+    border-color: rgba(26, 102, 255, 0.4);
+    box-shadow: 0 8px 40px rgba(26, 102, 255, 0.15), inset 0 1px 0 rgba(255,255,255,0.07);
+    transform: translateY(-2px);
+  }
+
+  .btn-primary {
+    @apply bg-brand-500 hover:bg-brand-400 text-white font-semibold px-6 py-3 rounded-xl transition-all duration-200 flex items-center gap-2;
+    box-shadow: 0 4px 24px rgba(26, 102, 255, 0.35);
+  }
+  .btn-primary:hover {
+    box-shadow: 0 6px 32px rgba(26, 102, 255, 0.55);
+    transform: translateY(-1px);
+  }
+  .btn-primary:active {
+    transform: translateY(0);
+  }
+
+  .input-field {
+    @apply w-full bg-dark-700 border border-white/10 rounded-xl px-4 py-3 text-white placeholder-gray-500 transition-all duration-200 outline-none;
+    font-size: 0.9375rem;
+  }
+  .input-field:focus {
+    border-color: rgba(26, 102, 255, 0.6);
+    box-shadow: 0 0 0 3px rgba(26, 102, 255, 0.15);
+    background: rgba(21, 30, 56, 0.9);
+  }
+
+  .grade-badge-A {
+    @apply px-3 py-1 rounded-full text-sm font-bold;
+    background: linear-gradient(135deg, #10b981, #059669);
+    box-shadow: 0 2px 12px rgba(16, 185, 129, 0.4);
+  }
+  .grade-badge-B {
+    @apply px-3 py-1 rounded-full text-sm font-bold;
+    background: linear-gradient(135deg, #3b82f6, #1a66ff);
+    box-shadow: 0 2px 12px rgba(59, 130, 246, 0.4);
+  }
+  .grade-badge-C {
+    @apply px-3 py-1 rounded-full text-sm font-bold;
+    background: linear-gradient(135deg, #f59e0b, #d97706);
+    box-shadow: 0 2px 12px rgba(245, 158, 11, 0.4);
+  }
+  .grade-badge-Fail {
+    @apply px-3 py-1 rounded-full text-sm font-bold;
+    background: linear-gradient(135deg, #ef4444, #dc2626);
+    box-shadow: 0 2px 12px rgba(239, 68, 68, 0.4);
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: #0a0f1e; }
+::-webkit-scrollbar-thumb { background: #1c2847; border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: #243256; }
+
+/* Animated gradient border */
+.gradient-border {
+  position: relative;
+  border-radius: 1rem;
+  background: linear-gradient(#0f1629, #0f1629) padding-box,
+              linear-gradient(135deg, #1a66ff, #7c3aed, #1a66ff) border-box;
+  border: 1px solid transparent;
+}
+
+/* Score ring animation */
+@keyframes ring-progress {
+  from { stroke-dashoffset: 283; }
+  to { stroke-dashoffset: var(--target-offset); }
+}
+.ring-animate {
+  animation: ring-progress 1.5s ease-out forwards;
+}
+
+/* Shimmer loading */
+@keyframes shimmer {
+  0% { background-position: -1000px 0; }
+  100% { background-position: 1000px 0; }
+}
+.shimmer {
+  background: linear-gradient(90deg, #1c2847 25%, #243256 50%, #1c2847 75%);
+  background-size: 1000px 100%;
+  animation: shimmer 2s infinite;
+}
